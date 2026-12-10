@@ -517,7 +517,9 @@ def _fosters_inverse(S,pS,N,phi_0):
     first = np.linalg.pinv(S@alpha_cov_norm@S_star +N)
     B = alpha_cov_norm @ S_star @ first
     m_alpha = np.transpose(np.mean(alpha,0))
-    b = m_alpha - B@S@m_alpha
+    ## change to MNE-Python PR API
+    b = m_alpha - B @ np.mean(phi_0, axis=1)
+    #b = m_alpha - B@S@m_alpha
     x_bar = np.zeros_like(XN)
     
     ## calculate Foster's Inverse estimate of multipole moments
@@ -565,7 +567,7 @@ def apply_preprocessing(raw, Nt, origin=np.zeros(3)):
     
     ## create data strcutre, indicates in "info" that some preprocessing akin to SSS has happened
     # TODO: modify this step to be more time-efficient
-    raw_preprocessed = mne.preprocessing.maxwell_filter(raw, origin=(0.,0.,0.), int_order=Lin, ext_order=Lout, calibration=None, coord_frame='meg', regularize='in', ignore_ref=True, bad_condition='error', mag_scale=100.0, extended_proj=(), verbose=None)  # just to get the info to indicate some Maxwell filtering was done etc.
+    raw_preprocessed = mne.preprocessing.maxwell_filter(raw, origin=(0.,0.,0.), int_order=Lin, ext_order=Lout, calibration=None, coord_frame='meg', regularize=None, ignore_ref=True, bad_condition='error', mag_scale=100.0, extended_proj=(), verbose=None)  # just to get the info to indicate some Maxwell filtering was done etc.
     phi_0 = raw.get_data(picks='meg')
     
     if np.size(origin)==6:
