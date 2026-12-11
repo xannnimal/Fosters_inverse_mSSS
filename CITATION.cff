@@ -1,0 +1,10 @@
+cff-version: 1.1.0
+message: "If you use this software, please cite it as below."
+authors:
+- family-names: McPherson
+given-names: Alexandria
+orcid: https://orcid.org/0000-0000-0000-0000
+title:xannnimal/Fosters_inverse_mSSS: multi-SSS and Foster's Inverse
+version: v1.0
+date-released: 2026-12-10
+                      
